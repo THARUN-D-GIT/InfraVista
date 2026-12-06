@@ -200,6 +200,7 @@ Display these reports as planning-readiness and evidence-gap information, not ap
 |---|---|
 | 400 | Invalid dataset parameter |
 | 404 | Unknown study area or indicator |
+| 422 | Invalid query parameter value (for example, limit outside 1–500 or negative offset) |
 | 503 | Published archive or report unavailable or invalid |
 
 Frontend clients should handle non-2xx responses and show a useful error message.
