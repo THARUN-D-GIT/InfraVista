@@ -26,6 +26,22 @@ Base URL: `http://127.0.0.1:8000`
 
 Interactive API documentation: `http://127.0.0.1:8000/docs`
 
+### Frontend Development Configuration
+
+Recommended frontend setup: React with Vite.
+
+- Frontend development URL: `http://localhost:5173`
+- Alternative local URL: `http://127.0.0.1:5173`
+- Backend API base URL: `http://127.0.0.1:8000`
+
+The backend CORS configuration allows requests from both frontend development origins above.
+
+Configure the frontend API base URL as:
+
+    http://127.0.0.1:8000
+
+Use the configured API base URL for all backend requests. Do not hardcode different API URLs across frontend components.
+
 ## 3. Available Endpoints
 
 | Method | Endpoint | Purpose |
