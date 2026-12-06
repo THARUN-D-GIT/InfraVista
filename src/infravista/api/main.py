@@ -73,3 +73,17 @@ def area_indicator(
     result["has_more"] = offset + limit < result["count"]
 
     return result
+
+
+@app.get("/reports/demand-readiness")
+def demand_readiness_report():
+    from infravista.api.reports import get_demand_readiness
+
+    return get_demand_readiness()
+
+
+@app.get("/reports/planning-recommendations")
+def planning_recommendations_report():
+    from infravista.api.reports import get_planning_recommendations
+
+    return get_planning_recommendations()

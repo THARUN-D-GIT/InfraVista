@@ -147,3 +147,24 @@ def test_invalid_pagination_limit_returns_422():
     response = client.get("/indicators/hsr?limit=1000")
 
     assert response.status_code == 422
+
+
+def test_demand_readiness_report_endpoint():
+    response = client.get("/reports/demand-readiness")
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["summary"]["sector_assessment_count"] == 8
+    assert len(data["assessments"]) == 8
+    assert data["metadata"]["p1_approval_confirmed"] is False
+
+
+def test_planning_recommendations_report_endpoint():
+    response = client.get("/reports/planning-recommendations")
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert len(data["study_areas"]) == 2
+    assert data["methodology"]["investment_priorities_assigned"] is False
